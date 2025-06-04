@@ -159,8 +159,18 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void editPassword(EmployeeEditPasswordDTO employeeEditPasswordDTO) {
         Employee employee = new Employee();
+        employee.setId(BaseContext.getCurrentId());
+
+        // 判断旧密码是否正确
+        String password = employeeEditPasswordDTO.getOldPassword();
+        employee = employeeMapper.getById(employee.getId());
+        password = DigestUtils.md5DigestAsHex(password.getBytes());
+        if (!password.equals(employee.getPassword())) {
+            //密码错误
+            throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
+        }
+        // 设置新密码
         employee.setPassword(DigestUtils.md5DigestAsHex(employeeEditPasswordDTO.getNewPassword().getBytes()));
-        employee.setId(employeeEditPasswordDTO.getEmpId());
         employeeMapper.update(employee);
     }
 }

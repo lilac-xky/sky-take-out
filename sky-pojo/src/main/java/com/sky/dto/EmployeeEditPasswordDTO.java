@@ -6,7 +6,9 @@ import java.io.Serializable;
 
 @Data
 public class EmployeeEditPasswordDTO implements Serializable {
-    private Long empId;
+    private Long Id;
+
     private String oldPassword;
+
     private String newPassword;
 }
