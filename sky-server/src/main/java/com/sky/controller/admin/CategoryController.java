@@ -35,11 +35,29 @@ public class CategoryController {
         return Result.success();
     }
 
+    /**
+     * 分类分页查询
+     * @param categoryPageQueryDTO
+     * @return
+     */
     @ApiOperation("分类分页查询")
     @GetMapping("/page")
     public Result<PageResult> page(CategoryPageQueryDTO categoryPageQueryDTO){
         log.info("分类分页查询：{}",categoryPageQueryDTO);
         PageResult pageResult = categoryService.pageQuery(categoryPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 删除分类
+     * @param id
+     * @return
+     */
+    @ApiOperation("删除分类")
+    @DeleteMapping
+    public Result delete(Long id){
+        log.info("删除分类：{}",id);
+        categoryService.deleteById(id);
+        return Result.success();
     }
 }
