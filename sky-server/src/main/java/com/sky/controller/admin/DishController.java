@@ -86,4 +86,12 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
         return Result.success();
     }
+
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用菜品")
+    public Result setStatus(@PathVariable Integer status,Long id){
+        log.info("设置菜品状态：{}",status);
+        dishService.startOrStop(status,id);
+        return Result.success();
+    }
 }
