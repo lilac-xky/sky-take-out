@@ -2,6 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -87,11 +88,30 @@ public class DishController {
         return Result.success();
     }
 
+    /**
+     * 启用禁用菜品
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
     @ApiOperation("启用禁用菜品")
     public Result setStatus(@PathVariable Integer status,Long id){
         log.info("设置菜品状态：{}",status);
         dishService.startOrStop(status,id);
         return Result.success();
+    }
+
+    /**
+     * 查询菜品
+     * @param categoryId
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation("查询")
+    public Result<List<Dish>> list(Long categoryId){
+        log.info("查询");
+        List<Dish> list = dishService.list(categoryId);
+        return Result.success(list);
     }
 }
