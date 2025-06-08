@@ -90,6 +90,12 @@ public class EmployeeController {
         return Result.success();
     }
 
+    /**
+     * 分页查询
+     *
+     * @param employeePageQueryDTO
+     * @return
+     */
     @GetMapping("/page")
     @ApiOperation("员工分页查询")
     public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO){
@@ -137,6 +143,11 @@ public class EmployeeController {
         return Result.success();
     }
 
+    /**
+     * 修改密码
+     * @param employeeEditPasswordDTO
+     * @return
+     */
     @PutMapping("/editPassword")
     @ApiOperation("修改密码")
     public Result editPassword(@RequestBody EmployeeEditPasswordDTO employeeEditPasswordDTO){
