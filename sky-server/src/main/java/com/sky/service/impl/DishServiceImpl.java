@@ -99,11 +99,9 @@ public class DishServiceImpl implements DishService {
         }
 
         // 删除菜品表中的数据
-        for (Long id : ids) {
-            dishMapper.deleteById(id);
-            // 删除口味表中的数据
-            dishFlavorMapper.deleteByDishId(id);
-        }
+        dishMapper.deleteByIds(ids);
+        // 删除口味表中的数据
+        dishFlavorMapper.deleteByDishIds(ids);
 
     }
 }
