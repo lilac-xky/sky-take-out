@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 /**
@@ -24,19 +26,31 @@ public class CommonController {
     @Autowired
     private AliOssUtil aliOssUtil;
 
+    // 定义日期格式器（线程安全）
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy/MM");
+
     @RequestMapping("/upload")
     public Result<String> upload(MultipartFile file){
         log.info("文件上传：{}",file);
 
         try {
-            //获取文件原始名称
-            String originalFilename = file.getOriginalFilename();
-            //获取后缀名
-            String extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-            //生成UUID作为文件名
-            String objectName = UUID.randomUUID().toString() + extension;
+            // 获取当前年月作为目录 (格式: 2023/10)
+            String monthDirectory = LocalDateTime.now().format(FORMATTER);
 
-            String filePath = aliOssUtil.upload(file.getBytes(),objectName);
+            // 原始文件名和扩展名处理
+            String originalFilename = file.getOriginalFilename();
+            String extension = originalFilename.substring(originalFilename.lastIndexOf("."));
+
+            // 构建新的objectName: 年月目录 + UUID文件名
+            String objectName = new StringBuilder()
+                    .append(monthDirectory)
+                    .append("/")
+                    .append(UUID.randomUUID().toString())
+                    .append(extension)
+                    .toString();
+
+            // 上传到OSS
+            String filePath = aliOssUtil.upload(file.getBytes(), objectName);
             return Result.success(filePath);
         } catch (IOException e) {
             log.error("文件上传失败：{}",e);
