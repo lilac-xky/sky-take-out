@@ -45,13 +45,6 @@ public interface DishMapper {
     Dish getById(Long id);
 
     /**
-     * 根据id删除菜品数据
-     * @param id
-     */
-    @Delete("delete from dish where id = #{id}")
-    void deleteById(Long id);
-
-    /**
      * 根据ids删除菜品数据
      * @param ids
      */
