@@ -98,7 +98,7 @@ public class CategoryController {
     @ApiOperation("查询")
     @GetMapping("/list")
     public Result<List<Category>> list(Integer type){
-        log.info("查询");
+        log.info("查询分类类型");
         List<Category> list = categoryService.list(type);
         return Result.success(list);
     }

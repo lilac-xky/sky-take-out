@@ -103,14 +103,14 @@ public class DishController {
     }
 
     /**
-     * 查询菜品
+     * 根据分类ID查询菜品
      * @param categoryId
      * @return
      */
     @GetMapping("/list")
-    @ApiOperation("查询")
+    @ApiOperation("查询菜品")
     public Result<List<Dish>> list(Long categoryId){
-        log.info("查询");
+        log.info("查询菜品");
         List<Dish> list = dishService.list(categoryId);
         return Result.success(list);
     }
