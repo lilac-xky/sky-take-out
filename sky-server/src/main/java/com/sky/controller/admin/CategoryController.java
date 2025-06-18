@@ -18,7 +18,7 @@ import java.util.List;
  * 分类管理
  */
 @Slf4j
-@RestController
+@RestController("adminCategoryController")
 @RequestMapping("/admin/category")
 @Api(tags = "分类相关接口")
 public class CategoryController {
