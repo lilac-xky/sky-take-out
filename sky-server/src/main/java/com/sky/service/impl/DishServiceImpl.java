@@ -201,4 +201,24 @@ public class DishServiceImpl implements DishService {
                 .build();
         return dishMapper.list(dish);
     }
+
+    /**
+     * 根据菜品分类id查询菜品
+     * @param dish
+     * @return
+     */
+    @Override
+    public List<DishVO> listWithFlavors(Dish dish) {
+       List<Dish> dishList = dishMapper.list(dish);
+
+       //根据菜品id查询菜品口味数据
+       List<DishVO> dishVOList = new ArrayList();
+       for (Dish d : dishList) {
+           DishVO dishVO = new DishVO();
+           BeanUtils.copyProperties(d,dishVO);
+           dishVO.setFlavors(dishFlavorMapper.getByIdWithFlavor(d.getId()));
+           dishVOList.add(dishVO);
+       }
+       return dishVOList;
+    }
 }
