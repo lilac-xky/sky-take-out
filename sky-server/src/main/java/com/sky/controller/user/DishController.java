@@ -23,6 +23,11 @@ public class DishController {
     @Autowired
     private DishService dishService;
 
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
     @GetMapping("/list")
     @ApiOperation("查询菜品")
     public Result<List<DishVO>> list(Long categoryId){
