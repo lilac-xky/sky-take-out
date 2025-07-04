@@ -28,16 +28,16 @@ public class SetmealController {
     /**
      * 条件查询
      *
-     * @param id
+     * @param categoryId
      * @return
      */
     @GetMapping("/list")
     @ApiOperation("查询套餐")
-    @Cacheable(cacheNames = "setmealCache",key = "#id")
-    public Result<List<Setmeal>> list(Long id) {
+    @Cacheable(cacheNames = "setmealCache",key = "#categoryId")
+    public Result<List<Setmeal>> list(Long categoryId) {
         log.info("c端-查询套餐");
         Setmeal setmeal = new Setmeal();
-        setmeal.setCategoryId(id);
+        setmeal.setCategoryId(categoryId);
         // 查询在售套餐
         setmeal.setStatus(StatusConstant.ENABLE);
         List<Setmeal> list = setmealService.list(setmeal);
